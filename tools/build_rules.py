@@ -16,6 +16,12 @@ def fixsp(s):  # "fi rst", "eff ect" artefacts from split ligatures in the V Cor
     return re.sub(r"\b(fi|fl|ff|ffi|ffl) (?=[a-z])", r"\1", re.sub(r"(?<=[a-z])(ff|fi|fl) (?=[a-z])", r"\1", s))
 
 LIG = set("ﬀﬁﬂﬃﬄ")
+UP = {"Nato": "NATO", "Wp": "WP", "Pbem": "PBEM", "To&E": "TO&E", "Adm": "ADM", "Ew": "EW", "Sam": "SAM", "Hq": "HQ", "Hqs": "HQs", "Ah-64": "AH-64", "Csp": "CSP", "Cp": "CP", "Rp": "RP", "Dtb": "DTB", "Zoc": "ZOC", "Ii": "II", "Iii": "III", "Us": "US", "Of": "of", "And": "and", "The": "the", "To": "to", "In": "in", "On": "on", "A": "a", "An": "an", "For": "for", "From": "from", "At": "at", "By": "by", "With": "with"}
+def tcase(t):
+    w = [x[:1].upper() + x[1:].lower() for x in t.split(" ")]
+    U = {k.lower(): v for k, v in UP.items()}
+    w = [U.get(x.lower(), x) if i else U.get(x.lower(), x)[:1].upper() + U.get(x.lower(), x)[1:] for i, x in enumerate(w)]
+    return " ".join(w)
 def lines_of(page, box, top, bot):
     ch = page.chars; bad = set()
     for i in range(1, len(ch)):
@@ -51,9 +57,11 @@ def run(path, book, cols, top, bot, skip, stop_index=True, errata=False):
             t = l["t"]
             if re.match(r"^(-?\d{1,3}-?|\(\d+\)|Copyright ©.*|Air & Armor: V Corps.*Compass Games, LLC|Air & Armor: V Corps|Booklet [12])$", t): continue
             m = HEAD.match(t)
+            if m and errata and cur is not None and cur["n"].startswith("ERR"):
+                flush(); buf = t; tot = len(t); red_n = int(l["r"] * len(t)); last = l; continue
             if m and l["b"] and m.group(1) not in seen and not t.endswith(".."):
                 flush(); n = m.group(1); seen.add(n); rest = m.group(2).strip()
-                if n.count(".") >= 2 or not re.match(r"^[A-Z0-9 &/,()’'\-\[\]:]+$", rest.split(".")[0] if rest else "X"):
+                if n.count(".") >= 2 or not (rest.split(".")[0] if rest else "x").isupper():
                     mm = re.match(r"^(.{2,90}?[.:!?])(\s+(.*))?$", rest)
                     title, body = (mm.group(1).rstrip("."), mm.group(3) or "") if mm else (rest[:80], "")
                     if len(title) > 48 or not mm: title, body = " ".join(rest.split()[:7]) + "…", rest
@@ -61,7 +69,7 @@ def run(path, book, cols, top, bot, skip, stop_index=True, errata=False):
                     title, body = rest, ""
                 if n.endswith(".0"): n = n[:-2]
                 if stop_index and n == "52": cur = None; last = None; continue
-                cur = {"n": n, "t": title.strip(" .:").title() if title.isupper() else title.strip(" .:"), "b": book, "p": pno, "x": []}
+                cur = {"n": n, "t": tcase(title.strip(" .:")) if title.isupper() else title.strip(" .:"), "b": book, "p": pno, "x": []}
                 SECS.append(cur); buf = body; red_n = int(l["r"] * len(body)); tot = len(body); last = l; continue
             if errata and l["b"] and t.rstrip(" .") in ERRH:
                 flush(); cur = {"n": ERRH[t.rstrip(" .")], "t": t.title(), "b": book, "p": pno, "x": []}; SECS.append(cur); last = l; continue
@@ -88,6 +96,25 @@ run(F("AAVC_Part2*.pdf"), "vc2", two, 44, 30, skip=(1,))
 VC = SECS; SECS = []
 run(F("Air__Armor_Wurzburg_Living_Rules_11-15-26.pdf"), "wz", one, 40, 40, skip=(), errata=True)
 WZ = SECS
+# Playbooks (scenarios 46-47, player / designer notes, TO&E notes). V Corps: all of it (its rule booklets stop at 45).
+# Wurzburg: 47 onward only; the Nov 2026 Living Rules carry a newer 46 and the scenario errata (ERR-S) for 47.
+SECS = []; run(F("AAVC_Playbook*.pdf"), "vcpb", two, 44, 30, skip=(1,), stop_index=False)
+VC += [s for s in SECS if s["t"].lower() != "index"]
+SECS = []; run(F("A-A W*rsburg_PlayBook*.pdf"), "wzpb", two, 44, 30, skip=(1,))
+WZ += [s for s in SECS if not s["n"].startswith("46")]
+# ERR-S paragraphs -> the scenario cases they amend
+es = [s for s in WZ if s["n"] == "ERR-S"]
+if es:
+    cur, ERRS = None, {}
+    for p in es[0]["x"]:
+        m = re.match(r"^\[(47(?:\.\d+)+)\]", p)
+        if m: cur = m.group(1)
+        if cur and not re.match(r"^\[47[\d.]*\]\s+[A-Z’' ]+$", p): ERRS.setdefault(cur, []).append(p)
+    byn = {s["n"]: s for s in WZ}
+    for k, ps in ERRS.items():
+        tgt = k
+        while tgt not in byn and "." in tgt: tgt = tgt.rsplit(".", 1)[0]
+        if tgt in byn: byn[tgt].setdefault("err", []).extend(ps)
 # Wurzburg numbered lists: pdfplumber gives "1." then the text on the same line; merge orphans "1." paragraphs
 def tidy(L):
     for s in L:

@@ -3,7 +3,7 @@
    data/books.js (page-scan books), data/sop.js (AA_SOP from the shared Sequences Cards). app.js is assembled from tools/src/p*.js. */
 (function(){
 "use strict";
-var VERSION = "1.0.0";
+var VERSION = "1.1.0";
 var D = document, ALL = window.AA_RULES || {VC: [], WZ: []}, CH = window.AA_CHARTS || [], SOP = window.AA_SOP || {phases: [], segments: [], ops: []}, BK = window.AA_BOOKS || {};
 function $(id){ return D.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -54,7 +54,7 @@ function linkText(t){
   h = h.replace(/(\b(?:[Rr]ules?|[Ss]ee|[Cc]ases?|per|under|in|of)\s+|[(\[]\s?|,\s|\band\s|\bor\s)(\d{1,3}(?:\.\d{1,2}){1,5}|\d{1,3}(?=\s?[)\]]))(?![\d:]|\.\d)/g, function(m, pre, n){ var k = n.replace(/\.0$/, ""); return BYN[k] && (n.indexOf(".") > 0 || /rule|case|\(|\[/i.test(pre)) ? pre + refA(k, n) : m; });
   return h;
 }
-var BOOKN = {vc1: "V Corps Rule Booklet 1", vc2: "V Corps Rule Booklet 2", wz: "Würzburg Living Rules", ct: "Charts & Tables Booklet", seq: "Sequences Cards"};
+var BOOKN = {vc1: "V Corps Rule Booklet 1", vc2: "V Corps Rule Booklet 2", vcpb: "V Corps Play Booklet", wz: "Würzburg Living Rules", wzpb: "Würzburg Play Booklet", ct: "Charts & Tables Booklet", seq: "Sequences Cards"};
 function pageKey(s){ return s.b + "-" + s.p; }
 function pageLab(s){ return BOOKN[s.b] + ", PDF p." + s.p; }
 D.addEventListener("click", function(e){
@@ -103,7 +103,7 @@ function openRule(n, noHist){
   $("drBody").innerHTML = "<div class='row small' style='margin-bottom:6px'>" + (parent ? "Up: " + refA(parent, parent + " " + (BYN[parent] ? BYN[parent].t : "")) : "") +
     " <a class='cref' data-page='" + pageKey(s) + "'>" + pageLab(s) + "</a>" + chartsFor(n).map(function(c){ return chartA(c.id); }).join("") + tagHtml(n) + "</div>" +
     (inPlay(n) ? "" : "<div class='banner'>Not in play: " + esc(whyNot(n)) + ".</div>") +
-    (s.chg ? "<div class='small muted'>Red-bar paragraphs are printed in red in the Living Rules: material changes from the original Würzburg booklet.</div>" : "") + sectionHtml(s, deep);
+    (s.err ? "<div class='errbox'><b>Scenario errata (Würzburg Living Rules, Nov 2026)</b> " + refA("ERR-S", "all scenario errata") + s.err.map(function(p){ return "<div>" + linkText(p) + "</div>"; }).join("") + "</div>" : "") + (s.chg ? "<div class='small muted'>Red-bar paragraphs are printed in red in the Living Rules: material changes from the original Würzburg booklet.</div>" : "") + sectionHtml(s, deep);
   $("drBack").hidden = !HIST.length; $("drawer").hidden = false; $("drBody").scrollTop = 0;
 }
 $("drClose").addEventListener("click", function(){ $("drawer").hidden = true; HIST = []; });

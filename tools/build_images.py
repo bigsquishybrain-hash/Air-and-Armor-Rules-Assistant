@@ -8,21 +8,24 @@ HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.join(HERE, ".."
 def F(p): return glob.glob(os.path.join(SRC, p))[0]
 tmp = tempfile.mkdtemp()
 PDF = {"ch": F("Charts_version42*.pdf"), "sa": F("Turn Sequences_1*.pdf"), "sb": F("Turn Sequences_2*.pdf")}
-for k, f in PDF.items(): subprocess.run(["pdftoppm", "-r", "150", "-png", f, os.path.join(tmp, k)], check=True)
+for k, f in ({} if os.environ.get("ONLY") else PDF).items(): subprocess.run(["pdftoppm", "-r", "150", "-png", f, os.path.join(tmp, k)], check=True)
 def page(k, n):
     for f in os.listdir(tmp):
         if f.startswith(k + "-") and int(f.rsplit("-", 1)[1].split(".")[0]) == n: return os.path.join(tmp, f)
 for d in ("charts", "pages", "data"): os.makedirs(os.path.join(APP, d), exist_ok=True)
 out = []
-for c in json.load(open(os.path.join(HERE, "charts.json"))):
+for c in ([] if os.environ.get("ONLY") else json.load(open(os.path.join(HERE, "charts.json")))):
     im = Image.open(page(c["f"], c["p"])).convert("RGB").crop(tuple(c["b"]))
     im.save(os.path.join(APP, "charts", c["id"] + ".webp"), quality=82)
     out.append({"id": c["id"], "t": c["t"], "r": c["r"], "w": im.width, "h": im.height, "seq": c.get("seq", 0)})
-open(os.path.join(APP, "data", "charts.js"), "w").write("window.AA_CHARTS=" + json.dumps(out, separators=(",", ":")) + ";\n")
+if not os.environ.get("ONLY"): open(os.path.join(APP, "data", "charts.js"), "w").write("window.AA_CHARTS=" + json.dumps(out, separators=(",", ":")) + ";\n")
 print(len(out), "charts")
-BOOKS = [("vc1", F("AAVC_Part1*.pdf"), 120), ("vc2", F("AAVC_Part2*.pdf"), 120), ("wz", F("Air__Armor_Wurzburg_Living_Rules_11-15-26.pdf"), 120), ("ct", PDF["ch"], 130), ("seq", None, 130)]
-meta = {}
+BOOKS = [("vc1", F("AAVC_Part1*.pdf"), 120), ("vc2", F("AAVC_Part2*.pdf"), 120), ("wz", F("Air__Armor_Wurzburg_Living_Rules_11-15-26.pdf"), 120), ("vcpb", F("AAVC_Playbook*.pdf"), 120), ("wzpb", F("A-A W*rsburg_PlayBook*.pdf"), 120), ("ct", PDF["ch"], 130), ("seq", None, 130)]
+ONLY = os.environ.get("ONLY", "").split(",") if os.environ.get("ONLY") else None
+try: meta = json.loads(open(os.path.join(APP, "data", "books.js")).read().split("=", 1)[1].rstrip(";\n"))
+except Exception: meta = {}
 for key, f, dpi in BOOKS:
+    if ONLY and key not in ONLY: continue
     d = tempfile.mkdtemp()
     srcs = [f] if f else [PDF["sa"], PDF["sb"]]
     files = []

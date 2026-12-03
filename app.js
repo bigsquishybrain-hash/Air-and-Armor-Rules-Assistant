@@ -3,7 +3,7 @@
    data/books.js (page-scan books), data/sop.js (AA_SOP from the shared Sequences Cards). app.js is assembled from tools/src/p*.js. */
 (function(){
 "use strict";
-var VERSION = "1.0.0";
+var VERSION = "1.1.0";
 var D = document, ALL = window.AA_RULES || {VC: [], WZ: []}, CH = window.AA_CHARTS || [], SOP = window.AA_SOP || {phases: [], segments: [], ops: []}, BK = window.AA_BOOKS || {};
 function $(id){ return D.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -54,7 +54,7 @@ function linkText(t){
   h = h.replace(/(\b(?:[Rr]ules?|[Ss]ee|[Cc]ases?|per|under|in|of)\s+|[(\[]\s?|,\s|\band\s|\bor\s)(\d{1,3}(?:\.\d{1,2}){1,5}|\d{1,3}(?=\s?[)\]]))(?![\d:]|\.\d)/g, function(m, pre, n){ var k = n.replace(/\.0$/, ""); return BYN[k] && (n.indexOf(".") > 0 || /rule|case|\(|\[/i.test(pre)) ? pre + refA(k, n) : m; });
   return h;
 }
-var BOOKN = {vc1: "V Corps Rule Booklet 1", vc2: "V Corps Rule Booklet 2", wz: "Würzburg Living Rules", ct: "Charts & Tables Booklet", seq: "Sequences Cards"};
+var BOOKN = {vc1: "V Corps Rule Booklet 1", vc2: "V Corps Rule Booklet 2", vcpb: "V Corps Play Booklet", wz: "Würzburg Living Rules", wzpb: "Würzburg Play Booklet", ct: "Charts & Tables Booklet", seq: "Sequences Cards"};
 function pageKey(s){ return s.b + "-" + s.p; }
 function pageLab(s){ return BOOKN[s.b] + ", PDF p." + s.p; }
 D.addEventListener("click", function(e){
@@ -103,7 +103,7 @@ function openRule(n, noHist){
   $("drBody").innerHTML = "<div class='row small' style='margin-bottom:6px'>" + (parent ? "Up: " + refA(parent, parent + " " + (BYN[parent] ? BYN[parent].t : "")) : "") +
     " <a class='cref' data-page='" + pageKey(s) + "'>" + pageLab(s) + "</a>" + chartsFor(n).map(function(c){ return chartA(c.id); }).join("") + tagHtml(n) + "</div>" +
     (inPlay(n) ? "" : "<div class='banner'>Not in play: " + esc(whyNot(n)) + ".</div>") +
-    (s.chg ? "<div class='small muted'>Red-bar paragraphs are printed in red in the Living Rules: material changes from the original Würzburg booklet.</div>" : "") + sectionHtml(s, deep);
+    (s.err ? "<div class='errbox'><b>Scenario errata (Würzburg Living Rules, Nov 2026)</b> " + refA("ERR-S", "all scenario errata") + s.err.map(function(p){ return "<div>" + linkText(p) + "</div>"; }).join("") + "</div>" : "") + (s.chg ? "<div class='small muted'>Red-bar paragraphs are printed in red in the Living Rules: material changes from the original Würzburg booklet.</div>" : "") + sectionHtml(s, deep);
   $("drBack").hidden = !HIST.length; $("drawer").hidden = false; $("drBody").scrollTop = 0;
 }
 $("drClose").addEventListener("click", function(){ $("drawer").hidden = true; HIST = []; });
@@ -347,8 +347,8 @@ TABS.rules = function(el){
     "<div class='card' id='rtree'></div>";
   function drawTree(){
     var bk = GAME === "VC" ? "<a class='cref' data-page='vc1-1'>Booklet 1 scans</a> <a class='cref' data-page='vc2-1'>Booklet 2 scans</a>" : "<a class='cref' data-page='wz-1'>Page scans</a>";
-    $("rtree").innerHTML = "<h2>" + esc(GB[GAME][2]) + " " + bk + "</h2>" + (GAME === "WZ" ? "<p class='small muted'>The 15 Nov 2026 Living Rules: newest and most complete Würzburg book (errata folded in, plus scenario, chart, map and unit errata at the back). Material changes are printed in red in the book and marked with a red bar here.</p>" : "<p class='small muted'>Scenarios (46.x setups, 47.x) are in the Play Booklet, which isn't in the source folder. Switch the game at the top to read the Würzburg Living Rules.</p>") +
-      treeHtml(R.filter(function(s){ return s.n.indexOf(".") < 0; }));
+    $("rtree").innerHTML = "<h2>" + esc(GB[GAME][2]) + " " + bk + "</h2>" + (GAME === "WZ" ? "<p class='small muted'>The 15 Nov 2026 Living Rules: newest and most complete Würzburg book (errata folded in, plus scenario, chart, map and unit errata at the back). Material changes are printed in red in the book and marked with a red bar here.</p>" : "<p class='small muted'>Switch the game at the top to read the Würzburg Living Rules.</p>") +
+      treeHtml(R.filter(function(s){ return s.n.indexOf(".") < 0 && !/pb$/.test(s.b); })) + "<p class='small muted'>Scenarios (47), player notes and designer's notes from the Play Booklet are on the Scenarios tab" + (GAME === "VC" ? "; Scenario Play (46) comes from the Play Booklet too." : ". Scenario Play (46) here is the Living Rules version, newer than the Play Booklet's.") + "</p>";
     $("optN").textContent = optCount() + " of 3 on"; $("rWhich").textContent = "Searching: " + GB[GAME][2];
   }
   $("optG").innerHTML = OPTROOTS.map(function(k){ var s = (ALL.VC || []).filter(function(x){ return x.n === k; })[0]; return "<label class='chk small'><input type='checkbox' data-opt='" + k + "'" + (OPT[k] ? " checked" : "") + "> " + k + " " + esc(s ? s.t : k) + "</label>"; }).join("");
@@ -401,7 +401,7 @@ function ruleObj(cite, n){
   cite = String(cite || "").trim().replace(/^\[|\]$/g, "");
   var r = BYN[cite.replace(/\.$/, "").replace(/\.0$/, "")];
   if(!r) return {cite: cite, note: "No such case in the " + gameText() + " rules. Use search_rules."};
-  var ks = kids(r.n), body = r.x.map(function(p, i){ return (r.chg && r.chg.indexOf(i) >= 0 ? "[CHANGED] " : "") + p; }).join("\n");
+  var ks = kids(r.n), body = (r.err ? "SCENARIO ERRATA (Living Rules Nov 2026, overrides the Play Booklet): " + r.err.join(" ") + "\n\n" : "") + r.x.map(function(p, i){ return (r.chg && r.chg.indexOf(i) >= 0 ? "[CHANGED] " : "") + p; }).join("\n");
   if(ks.length && ks.length <= 14) body += "\n\n" + ks.map(function(k){ return k.n + " " + k.t + ": " + k.x.join("\n"); }).join("\n\n");
   var o = {cite: r.n, title: r.t, source: pageLab(r), text: body.slice(0, n), subsections: ks.length ? ks.slice(0, 40).map(function(k){ return k.n + " " + k.t + (inPlay(k.n) ? "" : " (not in play)"); }) : undefined,
     charts: chartsFor(r.n).map(function(c){ return c.t; }) };
@@ -451,7 +451,7 @@ TABS.ask = function(el){
   function info(){
     var opts = OPTROOTS.filter(function(k){ return OPT[k]; });
     $("askInfo").innerHTML = "Answers come only from the " + esc(GB[GAME][2]) + " (" + (HIDDEN ? "Hidden" : "Open") + " Mode, optional rules on: " + (opts.length ? opts.join(", ") : "none") + "). Change the game, mode and optional rules at the top.";
-    var ex = ["How are Hits absorbed in fire combat, and when can the defender retreat?", "When does Infiltration Fire happen?", "What can react into an Objective hex, and what does it cost NATO?", "How does a regiment shatter?", "Who can observe for a Fire Call?"];
+    var ex = [(GAME === "VC" ? "What are the special rules for Movement to Contact?" : "What changed in the Race for the Bridges reinforcements?"), "How are Hits absorbed in fire combat, and when can the defender retreat?", "When does Infiltration Fire happen?", "What can react into an Objective hex, and what does it cost NATO?", "How does a regiment shatter?", "Who can observe for a Fire Call?"];
     $("askEx").innerHTML = ex.map(function(q){ return "<button class='pillbtn' type='button' data-q='" + esc(q) + "'>" + esc(q) + "</button>"; }).join(" ");
   }
   info(); MODEW.push(info);
@@ -469,7 +469,7 @@ TABS.ask = function(el){
     CHAT.push({role: "user", content: q}); var ans = {role: "assistant", content: "", used: []}; CHAT.push(ans); draw();
     var opts = OPTROOTS.filter(function(k){ return OPT[k]; }).map(function(k){ return k + " " + (BYN[k] ? BYN[k].t : ""); });
     var tr = store.get("turn", null), g = GB[GAME];
-    var brief = "You are the rules referee for Compass Games' Air & Armor series (Bruce Maxwell): grand-tactical NATO vs Warsaw Pact, Cold War gone hot. Game being played: " + g[1] + ". Source: the " + g[2] + "; cite its Cases in square brackets like [18.3.2]." + (GAME === "WZ" ? " Paragraphs prefixed [CHANGED] are material changes printed in red in the Living Rules; the errata sections are cited as [ERR-S] scenario, [ERR-C] charts & tables, [ERR-M] map, [ERR-U] units." : " Scenario rules (46.x setups, 47.x) are in the Play Booklet, which is not available: say so if the question needs them.") + " Ten-sided die (1-10).\n" +
+    var brief = "You are the rules referee for Compass Games' Air & Armor series (Bruce Maxwell): grand-tactical NATO vs Warsaw Pact, Cold War gone hot. Game being played: " + g[1] + ". Source: the " + g[2] + "; cite its Cases in square brackets like [18.3.2]." + " The Play Booklet's scenarios (47.x, e.g. [47.3.6.2]), player notes (48), designer's and developer's notes (49-51) and TO&E notes are included." + (GAME === "WZ" ? " Paragraphs prefixed [CHANGED] are material changes printed in red in the Living Rules; Scenario Play (46) comes from the Living Rules (newer than the 2023 Play Booklet); scenario errata from the Living Rules is attached to the 47.x case it amends and overrides the Play Booklet; errata sections are cited as [ERR-S] scenario, [ERR-C] charts & tables, [ERR-M] map, [ERR-U] units." : "") + " Ten-sided die (1-10).\n" +
       "Play mode: " + (HIDDEN ? "Hidden Mode (45.0 applies)" : "Open Mode (45.0 Hidden Mode rules do not apply)") + ". Optional rules in play: " + (opts.length ? opts.join("; ") : "none") + ".\n" +
       (tr ? "Turn tracker: Game Turn " + tr.gt + ".\n" : "") +
       "Charts are images on the Charts tab (shared by V Corps and Würzburg); you cannot read them except the CRT (d10: 1 -3, 2 -2, 3-4 -1, 5-6 0, 7-8 +1, 9 +2, 10 +3), which the app's fire calculator uses. When an answer needs a chart value, name the chart, e.g. [chart Terrain Effects Chart].\n" +
@@ -512,6 +512,26 @@ TABS.ask = function(el){
   if(window.claude && typeof window.claude.use === "function"){ window.claude.use("sample").then(function(s){ SAMPLE = s || null; if(s && $("askNote")) $("askNote").textContent = ""; }).catch(function(){}); }
   else if(tries < 40) setTimeout(function(){ hook(tries + 1); }, 250);
 })(0);
+
+/* =================== SCENARIOS (Play Booklet) =================== */
+TABS.scen = function(el){
+  el.innerHTML = "<div class='card'><h2>Scenarios <span id='scBk'></span></h2><p class='small muted' id='scInfo'></p>" +
+    "<input type='search' id='sq' placeholder='Search the Play Booklet, e.g. victory conditions, reinforcements, Fulda' autocomplete='off'><div id='sres' style='margin-top:8px'></div></div><div class='card' id='ptree'></div>";
+  function draw(){
+    var pb = GAME === "VC" ? "vcpb" : "wzpb";
+    $("scBk").innerHTML = "<a class='cref' data-page='" + pb + "-1'>Play Booklet scans</a>";
+    $("scInfo").innerHTML = GAME === "VC" ? "V Corps Play Booklet: Scenario Play " + refA("46") + ", the 12 scenarios, player notes and the designers' notes. Setup lists read better on the page scans; every section has a page link." :
+      "Würzburg Play Booklet (Mar 2023): the 12 scenarios, player notes, designer's notes, TO&E notes. Scenario errata from the Nov 2026 Living Rules shows in a box on the case it fixes " + refA("ERR-S", "all scenario errata") + "; Scenario Play " + refA("46") + " is the Living Rules version.";
+    var sc = R.filter(function(s){ return /^47\.\d+$/.test(s.n); }), rest = R.filter(function(s){ return /pb$/.test(s.b) && s.n.indexOf(".") < 0 && s.n !== "47"; });
+    $("ptree").innerHTML = "<h2>The scenarios</h2>" + treeHtml(sc) + "<h2 style='margin-top:14px'>Rest of the Play Booklet</h2>" + treeHtml(rest);
+  }
+  $("ptree").addEventListener("click", function(e){ var li = e.target.closest("li[data-r]"); if(li) openRule(li.dataset.r); });
+  $("sres").addEventListener("click", function(e){ var r = e.target.closest(".res"); if(r) openRule(r.dataset.n); });
+  function search(){ var q = $("sq").value.trim().toLowerCase(); if(q.length < 2){ $("sres").innerHTML = ""; return; }
+    var hits = rankRules(q, function(s){ return /pb$/.test(s.b) || /^4[67]/.test(s.n) || s.n === "ERR-S"; }); $("sres").innerHTML = hits.length ? resHtml(hits, q.split(/\s+/)) : "<p class='muted'>Nothing found.</p>"; }
+  $("sq").addEventListener("input", search);
+  draw(); MODEW.push(draw); MODEW.push(search);
+};
 
 /* =================== CHARTS =================== */
 TABS.charts = function(el){
