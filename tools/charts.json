@@ -1,0 +1,696 @@
+[
+{
+"id": "how-to-read-unit-counters",
+"t": "How To Read Unit Counters",
+"f": "ch",
+"p": 3,
+"b": [
+80,
+86,
+1280,
+1657
+],
+"r": [
+"4"
+]
+},
+{
+"id": "reconnaissance-table",
+"t": "Reconnaissance Table",
+"f": "ch",
+"p": 4,
+"b": [
+80,
+101,
+1280,
+1122
+],
+"r": [
+"20"
+]
+},
+{
+"id": "screening-table",
+"t": "Screening Table",
+"f": "ch",
+"p": 4,
+"b": [
+80,
+1124,
+1280,
+1555
+],
+"r": [
+"41.2"
+]
+},
+{
+"id": "wp-fire-support",
+"t": "WP Fire Support Chart",
+"f": "ch",
+"p": 5,
+"b": [
+60,
+60,
+1290,
+1665
+],
+"r": [
+"21",
+"22",
+"23"
+]
+},
+{
+"id": "nato-fire-support",
+"t": "NATO Fire Support Chart",
+"f": "ch",
+"p": 6,
+"b": [
+60,
+60,
+1290,
+1665
+],
+"r": [
+"21",
+"22",
+"23"
+]
+},
+{
+"id": "counter-battery-acquisition-tables",
+"t": "Counter-Battery Acquisition Tables",
+"f": "ch",
+"p": 7,
+"b": [
+80,
+94,
+1280,
+851
+],
+"r": [
+"23.4"
+]
+},
+{
+"id": "artillery-fire-chart",
+"t": "Artillery Fire Chart",
+"f": "ch",
+"p": 7,
+"b": [
+80,
+853,
+1280,
+1109
+],
+"r": [
+"22"
+]
+},
+{
+"id": "artillery-pool-chart",
+"t": "Artillery Pool Chart",
+"f": "ch",
+"p": 7,
+"b": [
+80,
+1111,
+1280,
+1660
+],
+"r": [
+"22.3"
+]
+},
+{
+"id": "air-call-table",
+"t": "Air Call Table",
+"f": "ch",
+"p": 8,
+"b": [
+80,
+83,
+1280,
+635
+],
+"r": [
+"24.2"
+]
+},
+{
+"id": "flak-strength-chart",
+"t": "Flak Strength Chart",
+"f": "ch",
+"p": 8,
+"b": [
+81,
+637,
+730,
+1659
+],
+"r": [
+"27.2",
+"45.7"
+]
+},
+{
+"id": "anti-aircraft-fire-table",
+"t": "Anti-Aircraft Fire Table",
+"f": "ch",
+"p": 8,
+"b": [
+757,
+637,
+1279,
+1659
+],
+"r": [
+"27"
+]
+},
+{
+"id": "combat-results-table",
+"t": "Combat Results Table",
+"f": "ch",
+"p": 9,
+"b": [
+80,
+71,
+1280,
+1031
+],
+"r": [
+"18.2"
+]
+},
+{
+"id": "operations-summary-chart",
+"t": "Operations Summary Chart",
+"f": "ch",
+"p": 9,
+"b": [
+80,
+1033,
+1280,
+1640
+],
+"r": [
+"13"
+]
+},
+{
+"id": "formation-interaction-chart",
+"t": "Formation Interaction Chart",
+"f": "ch",
+"p": 10,
+"b": [
+80,
+110,
+1280,
+966
+],
+"r": [
+"7.4"
+]
+},
+{
+"id": "main-effort-effects-chart",
+"t": "Main Effort Effects Chart",
+"f": "ch",
+"p": 10,
+"b": [
+80,
+968,
+1280,
+1218
+],
+"r": [
+"12.4"
+]
+},
+{
+"id": "advance-prohibitions-chart",
+"t": "Advance Prohibitions Chart",
+"f": "ch",
+"p": 10,
+"b": [
+80,
+1220,
+1280,
+1632
+],
+"r": [
+"18.4"
+]
+},
+{
+"id": "jamming-table",
+"t": "Jamming Table",
+"f": "ch",
+"p": 11,
+"b": [
+80,
+82,
+1280,
+665
+],
+"r": [
+"39"
+]
+},
+{
+"id": "adm-gas-strike-sequence",
+"t": "ADM/Gas Strike Sequence",
+"f": "ch",
+"p": 11,
+"b": [
+80,
+667,
+1280,
+1109
+],
+"r": [
+"23.5",
+"44.2"
+]
+},
+{
+"id": "chemical-warfare-table",
+"t": "Chemical Warfare Table",
+"f": "ch",
+"p": 11,
+"b": [
+80,
+1111,
+1280,
+1659
+],
+"r": [
+"44"
+]
+},
+{
+"id": "proximity-effects-chart",
+"t": "Proximity Effects Chart",
+"f": "ch",
+"p": 12,
+"b": [
+80,
+73,
+1280,
+949
+],
+"r": [
+"15",
+"16.8"
+]
+},
+{
+"id": "stacking-restrictions-charts",
+"t": "Stacking Restrictions Charts",
+"f": "ch",
+"p": 12,
+"b": [
+80,
+951,
+1280,
+1660
+],
+"r": [
+"14"
+]
+},
+{
+"id": "marker-effects-chart",
+"t": "Marker Effects Chart",
+"f": "ch",
+"p": 13,
+"b": [
+80,
+73,
+1280,
+1660
+],
+"r": [
+"6"
+]
+},
+{
+"id": "retreat-priorities-chart",
+"t": "Retreat Priorities Chart",
+"f": "ch",
+"p": 14,
+"b": [
+80,
+79,
+1280,
+708
+],
+"r": [
+"18.4"
+]
+},
+{
+"id": "shatter-table",
+"t": "Shatter Table",
+"f": "ch",
+"p": 14,
+"b": [
+80,
+710,
+1280,
+1199
+],
+"r": [
+"31"
+]
+},
+{
+"id": "engineering-chart",
+"t": "Engineering Chart",
+"f": "ch",
+"p": 14,
+"b": [
+80,
+1201,
+1280,
+1657
+],
+"r": [
+"33",
+"38"
+]
+},
+{
+"id": "bridge-demolition-tables",
+"t": "Bridge Demolition Tables",
+"f": "ch",
+"p": 15,
+"b": [
+80,
+77,
+1280,
+1254
+],
+"r": [
+"38"
+]
+},
+{
+"id": "disruption-effects-chart",
+"t": "Disruption Effects Chart",
+"f": "ch",
+"p": 15,
+"b": [
+80,
+1256,
+1280,
+1644
+],
+"r": [
+"23.3"
+]
+},
+{
+"id": "night-effects-chart",
+"t": "Night Effects Chart",
+"f": "ch",
+"p": 16,
+"b": [
+80,
+80,
+1280,
+314
+],
+"r": [
+"32"
+]
+},
+{
+"id": "open-mode-contact-procedure",
+"t": "Open Mode Contact Procedure",
+"f": "ch",
+"p": 16,
+"b": [
+80,
+316,
+1280,
+557
+],
+"r": [
+"16.8.1"
+]
+},
+{
+"id": "hidden-mode-contact-procedure",
+"t": "Hidden Mode Contact Procedure",
+"f": "ch",
+"p": 16,
+"b": [
+80,
+559,
+1280,
+877
+],
+"r": [
+"45.3.1"
+]
+},
+{
+"id": "revelation-table",
+"t": "Revelation Table",
+"f": "ch",
+"p": 16,
+"b": [
+80,
+879,
+1280,
+1604
+],
+"r": [
+"45.3"
+]
+},
+{
+"id": "airmobile-operations-chart",
+"t": "Airmobile Operations Chart",
+"f": "ch",
+"p": 17,
+"b": [
+80,
+97,
+1280,
+639
+],
+"r": [
+"29"
+]
+},
+{
+"id": "mine-attack-table",
+"t": "Mine Attack Table",
+"f": "ch",
+"p": 17,
+"b": [
+80,
+641,
+1280,
+1158
+],
+"r": [
+"37.5"
+]
+},
+{
+"id": "amphibious-crossing-table",
+"t": "Amphibious Crossing Table",
+"f": "ch",
+"p": 17,
+"b": [
+80,
+1160,
+1280,
+1659
+],
+"r": [
+"17.5"
+]
+},
+{
+"id": "terrain-effects-chart",
+"t": "Terrain Effects Chart",
+"f": "ch",
+"p": 18,
+"b": [
+80,
+58,
+1280,
+1637
+],
+"r": [
+"16.1",
+"18.2"
+]
+},
+{
+"id": "fire-effects-chart",
+"t": "Fire Effects Chart",
+"f": "ch",
+"p": 19,
+"b": [
+80,
+74,
+1280,
+1660
+],
+"r": [
+"18.1",
+"18.2"
+]
+},
+{
+"id": "sequence-of-play-summary",
+"t": "Sequence of Play Summary",
+"f": "sa",
+"p": 1,
+"b": [
+60,
+118,
+1251,
+836
+],
+"r": [
+"9"
+],
+"seq": 1
+},
+{
+"id": "activation-cycle-summary",
+"t": "Activation Cycle Summary",
+"f": "sa",
+"p": 1,
+"b": [
+60,
+838,
+1251,
+1655
+],
+"r": [
+"10"
+],
+"seq": 1
+},
+{
+"id": "march-operation-cycle",
+"t": "March Operation Cycle",
+"f": "sa",
+"p": 2,
+"b": [
+41,
+53,
+1233,
+441
+],
+"r": [
+"13.2"
+],
+"seq": 1
+},
+{
+"id": "reserve-operation-cycle",
+"t": "Reserve Operation Cycle",
+"f": "sa",
+"p": 2,
+"b": [
+41,
+443,
+1233,
+756
+],
+"r": [
+"13.7"
+],
+"seq": 1
+},
+{
+"id": "hasty-attack-operation-cycle",
+"t": "Hasty Attack Operation Cycle",
+"f": "sa",
+"p": 2,
+"b": [
+41,
+758,
+1233,
+1623
+],
+"r": [
+"13.3"
+],
+"seq": 1
+},
+{
+"id": "overrun-operation-cycle",
+"t": "Overrun Operation Cycle",
+"f": "sb",
+"p": 1,
+"b": [
+44,
+105,
+1236,
+951
+],
+"r": [
+"42"
+],
+"seq": 1
+},
+{
+"id": "close-attack-operation-cycle",
+"t": "Close Attack Operation Cycle",
+"f": "sb",
+"p": 1,
+"b": [
+41,
+953,
+1233,
+1655
+],
+"r": [
+"43"
+],
+"seq": 1
+},
+{
+"id": "assault-operation-cycle",
+"t": "Assault Operation Cycle",
+"f": "sb",
+"p": 2,
+"b": [
+41,
+23,
+1233,
+1033
+],
+"r": [
+"13.4"
+],
+"seq": 1
+},
+{
+"id": "fire-strike-sequence",
+"t": "Fire Strike Sequence",
+"f": "sb",
+"p": 2,
+"b": [
+41,
+1035,
+1233,
+1624
+],
+"r": [
+"23.1"
+],
+"seq": 1
+}
+]

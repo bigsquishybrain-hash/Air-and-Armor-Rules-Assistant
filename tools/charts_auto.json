@@ -1,0 +1,508 @@
+[
+{
+"f": "ch",
+"p": 3,
+"b": [
+80,
+86,
+1269,
+1657
+],
+"t": "HOW TO READ UNIT COUNTERS"
+},
+{
+"f": "ch",
+"p": 4,
+"b": [
+78,
+101,
+882,
+1122
+],
+"t": "RECONNAISSANCE TABLE (see 20.0)"
+},
+{
+"f": "ch",
+"p": 4,
+"b": [
+84,
+1124,
+574,
+1555
+],
+"t": "SCREENING TABLE (See 41.2)"
+},
+{
+"f": "ch",
+"p": 7,
+"b": [
+84,
+94,
+1277,
+851
+],
+"t": "COUNTER-BATTERY ACQUISITION TABLES (See 23.4)"
+},
+{
+"f": "ch",
+"p": 7,
+"b": [
+84,
+853,
+1276,
+1109
+],
+"t": "ARTILLERY FIRE CHART (See 22.0)"
+},
+{
+"f": "ch",
+"p": 7,
+"b": [
+83,
+1111,
+1276,
+1660
+],
+"t": "ARTILLERY POOL CHART (See 22.3)"
+},
+{
+"f": "ch",
+"p": 8,
+"b": [
+81,
+83,
+1279,
+635
+],
+"t": "Copyright ©2025, Compass Games, LLC AIR CALL TABLE (See 24.2)"
+},
+{
+"f": "ch",
+"p": 8,
+"b": [
+81,
+637,
+730,
+1494
+],
+"t": "FLAK STRENGTH CHART (see 27.2 and 45.7)"
+},
+{
+"f": "ch",
+"p": 8,
+"b": [
+757,
+637,
+1279,
+1659
+],
+"t": "ANTI-AIRCRAFT FIRE TABLE (See 27.0)"
+},
+{
+"f": "ch",
+"p": 8,
+"b": [
+85,
+1496,
+565,
+1657
+],
+"t": "Hidden Mode Steps"
+},
+{
+"f": "ch",
+"p": 9,
+"b": [
+85,
+71,
+1278,
+1031
+],
+"t": "COMBAT RESULTS TABLE (See 18.2) Copyright ©2025, Compass Games, LLC"
+},
+{
+"f": "ch",
+"p": 9,
+"b": [
+85,
+1033,
+1278,
+1640
+],
+"t": "OPERATIONS SUMMARY CHART (See 13.0)"
+},
+{
+"f": "ch",
+"p": 10,
+"b": [
+84,
+110,
+1276,
+966
+],
+"t": "FORMATION INTERACTION CHART (See 7.4)"
+},
+{
+"f": "ch",
+"p": 10,
+"b": [
+88,
+968,
+1271,
+1218
+],
+"t": "MAIN EFFORT EFFECTS CHART (See 12.4)"
+},
+{
+"f": "ch",
+"p": 10,
+"b": [
+88,
+1220,
+1271,
+1632
+],
+"t": "ADVANCE PROHIBITIONS CHART (18.4)"
+},
+{
+"f": "ch",
+"p": 11,
+"b": [
+84,
+82,
+1276,
+665
+],
+"t": "JAMMING TABLE (See 39.0)"
+},
+{
+"f": "ch",
+"p": 11,
+"b": [
+84,
+667,
+1276,
+1109
+],
+"t": "ADM/GAS STRIKE SEQUENCE (See 23.5 and 44.2)"
+},
+{
+"f": "ch",
+"p": 11,
+"b": [
+84,
+1111,
+1276,
+1659
+],
+"t": "CHEMICAL WARFARE TABLE (See 44.0)"
+},
+{
+"f": "ch",
+"p": 12,
+"b": [
+84,
+73,
+1276,
+949
+],
+"t": "PROXIMITY EFFECTS CHART (See 15.0 and 16.8)"
+},
+{
+"f": "ch",
+"p": 12,
+"b": [
+84,
+951,
+1276,
+1660
+],
+"t": "STACKING RESTRICTIONS CHARTS (See 14.0)"
+},
+{
+"f": "ch",
+"p": 13,
+"b": [
+87,
+73,
+1275,
+1660
+],
+"t": "MARKER EFFECTS CHART (See 6.0)"
+},
+{
+"f": "ch",
+"p": 14,
+"b": [
+84,
+79,
+1276,
+708
+],
+"t": "RETREAT PRIORITIES CHART (See 18.4)"
+},
+{
+"f": "ch",
+"p": 14,
+"b": [
+82,
+710,
+1275,
+1199
+],
+"t": "SHATTER TABLE (See 31.0)"
+},
+{
+"f": "ch",
+"p": 14,
+"b": [
+84,
+1201,
+1276,
+1657
+],
+"t": "ENGINEERING CHART (See 33.0 - 38.0)"
+},
+{
+"f": "ch",
+"p": 15,
+"b": [
+102,
+77,
+1263,
+1254
+],
+"t": "BRIDGE DEMOLITION TABLES (See 38.0)"
+},
+{
+"f": "ch",
+"p": 15,
+"b": [
+102,
+1256,
+1262,
+1644
+],
+"t": "DISRUPTION EFFECTS CHART (See 23.3)"
+},
+{
+"f": "ch",
+"p": 16,
+"b": [
+88,
+80,
+1281,
+314
+],
+"t": "opyright ©2025, Compass Games, LLC NIGHT EFFECTS CHART (See 32.0)"
+},
+{
+"f": "ch",
+"p": 16,
+"b": [
+89,
+316,
+1280,
+557
+],
+"t": "OPEN MODE CONTACT PROCEDURE (See 16.8.1)"
+},
+{
+"f": "ch",
+"p": 16,
+"b": [
+89,
+559,
+1280,
+877
+],
+"t": "HIDDEN MODE CONTACT PROCEDURE (See 45.3.1)"
+},
+{
+"f": "ch",
+"p": 16,
+"b": [
+89,
+879,
+859,
+1604
+],
+"t": "REVELATION TABLE (See 45.3)"
+},
+{
+"f": "ch",
+"p": 17,
+"b": [
+82,
+97,
+1275,
+639
+],
+"t": "AIRMOBILE OPERATIONS CHART (See 29.0)"
+},
+{
+"f": "ch",
+"p": 17,
+"b": [
+84,
+641,
+1276,
+1158
+],
+"t": "MINE ATTACK TABLE (See 37.5)"
+},
+{
+"f": "ch",
+"p": 17,
+"b": [
+82,
+1160,
+1275,
+1659
+],
+"t": "AMPHIBIOUS CROSSING TABLE (See 17.5)"
+},
+{
+"f": "ch",
+"p": 18,
+"b": [
+81,
+58,
+700,
+1637
+],
+"t": "TERRAIN EFFECTS CHART (See 16.1 and 18.2)"
+},
+{
+"f": "ch",
+"p": 19,
+"b": [
+85,
+74,
+1276,
+1660
+],
+"t": "FIRE EFFECTS CHART (See 18.1 and 18.2)"
+},
+{
+"f": "sa",
+"p": 1,
+"b": [
+297,
+35,
+485,
+116
+],
+"t": "ARMO"
+},
+{
+"f": "sa",
+"p": 1,
+"b": [
+60,
+118,
+1251,
+836
+],
+"t": "SEQUENCE OF PLAY SUMMARY (see 9.0)"
+},
+{
+"f": "sa",
+"p": 1,
+"b": [
+60,
+838,
+1251,
+1655
+],
+"t": "ACTIVATION CYCLE SUMMARY (see 10.0)"
+},
+{
+"f": "sa",
+"p": 2,
+"b": [
+41,
+53,
+1233,
+441
+],
+"t": "MARCH OPERATION CYCLE (See 13.2)"
+},
+{
+"f": "sa",
+"p": 2,
+"b": [
+41,
+443,
+1233,
+756
+],
+"t": "RESERVE OPERATION CYCLE (See 13.7)"
+},
+{
+"f": "sa",
+"p": 2,
+"b": [
+41,
+758,
+1233,
+1623
+],
+"t": "HASTY ATTACK OPERATION CYCLE (See 13.3)"
+},
+{
+"f": "sb",
+"p": 1,
+"b": [
+297,
+35,
+485,
+103
+],
+"t": "ARMO"
+},
+{
+"f": "sb",
+"p": 1,
+"b": [
+44,
+105,
+1236,
+951
+],
+"t": "SEQUENCES CARD 2 OVERRUN OPERATION CYCLE (Hasty Attack, only, see 42.0)"
+},
+{
+"f": "sb",
+"p": 1,
+"b": [
+41,
+953,
+1233,
+1655
+],
+"t": "CLOSE ATTACK OPERATION CYCLE (Hasty Attack, only, see 43.0)"
+},
+{
+"f": "sb",
+"p": 2,
+"b": [
+41,
+23,
+1233,
+1033
+],
+"t": "ASSAULT OPERATION CYCLE (See 13.4)"
+},
+{
+"f": "sb",
+"p": 2,
+"b": [
+41,
+1035,
+1233,
+1624
+],
+"t": "FIRE STRIKE SEQUENCE (See 23.1)"
+}
+]
