@@ -3,7 +3,7 @@
    data/books.js (page-scan books), data/sop.js (AA_SOP from the shared Sequences Cards). app.js is assembled from tools/src/p*.js. */
 (function(){
 "use strict";
-var VERSION = "1.1.0";
+var VERSION = "1.2.0";
 var D = document, ALL = window.AA_RULES || {VC: [], WZ: []}, CH = window.AA_CHARTS || [], SOP = window.AA_SOP || {phases: [], segments: [], ops: []}, BK = window.AA_BOOKS || {};
 function $(id){ return D.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -36,13 +36,19 @@ function tagHtml(n){ var k = optKey(n); return (k ? "<span class='tag opt'>Optio
 function optCount(){ return OPTROOTS.filter(function(k){ return OPT[k]; }).length; }
 function gameText(){ return GB[GAME][1]; }
 var MODEW = [];
-function modeChanged(){ store.set("game", GAME); store.set("hidden", HIDDEN); store.set("opt", OPT); setRules(); $("mOpt").textContent = optCount() + " of 3 optional rules on"; MODEW.forEach(function(f){ try{ f(); }catch(e){} }); }
+function modeChanged(){ store.set("game", GAME); store.set("hidden", HIDDEN); store.set("opt", OPT); setRules(); optLabel(); MODEW.forEach(function(f){ try{ f(); }catch(e){} }); }
 setRules();
 $("mGame").innerHTML = GAMES.map(function(g){ return "<option value='" + g[0] + "'" + (g[0] === GAME ? " selected" : "") + ">" + esc(g[1]) + "</option>"; }).join("");
 $("mGame").onchange = function(){ GAME = this.value; $("drawer").hidden = true; modeChanged(); };
 $("mHidden").checked = HIDDEN; $("mHidden").onchange = function(){ HIDDEN = this.checked; modeChanged(); };
-$("mOpt").onclick = function(e){ e.preventDefault(); show("rules"); setTimeout(function(){ var o = $("optBox"); if(o){ o.open = true; o.scrollIntoView({block: "start"}); } }, 30); };
-$("mOpt").textContent = optCount() + " of 3 optional rules on";
+function optLabel(){ $("mOpt").textContent = "Optional rules: " + (optCount() ? optCount() + " of 3 on" : "none"); }
+var OPTNAME = {"42": "Overrun", "43": "Close Attack", "44": "Poison Gas"};
+$("optG").innerHTML = "<div class='small muted'>Ticked rules count as in play for search, the rule viewer, the turn tracker and Ask.</div>" +
+  OPTROOTS.map(function(k){ return "<label class='chk small'><input type='checkbox' data-opt='" + k + "'" + (OPT[k] ? " checked" : "") + "> <span><b>" + k + "</b> " + OPTNAME[k] + " <a href='#' data-read='" + k + "'>read</a></span></label>"; }).join("");
+$("optG").addEventListener("change", function(e){ var k = e.target.dataset.opt; if(k){ OPT[k] = e.target.checked; modeChanged(); } });
+$("optG").addEventListener("click", function(e){ var a = e.target.closest("[data-read]"); if(a){ e.preventDefault(); $("optDD").open = false; openRule(a.dataset.read); } });
+D.addEventListener("click", function(e){ var dd = $("optDD"); if(dd.open && !e.target.closest("#optDD")) dd.open = false; });
+optLabel();
 
 /* ---------- rule refs ---------- */
 function refA(n, label){ var ok = !!BYN[n]; return "<a class='ref" + (ok ? "" : " dead") + "' data-r='" + esc(n) + "'>" + esc(label || n) + "</a>"; }

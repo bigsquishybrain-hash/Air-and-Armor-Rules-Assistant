@@ -29,16 +29,13 @@ function treeHtml(tops, cls){
 TABS.rules = function(el){
   el.innerHTML = "<div class='card'><input type='search' id='rq' placeholder='Search the rules, e.g. infiltration fire, shatter, 18.3.2' autocomplete='off'>" +
     "<div class='row small' style='margin-top:6px'><label class='chk'><input type='checkbox' id='rAll'> Include rules not in play</label><span class='muted' id='rWhich'></span></div><div id='rres' style='margin-top:8px'></div></div>" +
-    "<details class='card' id='optBox'><summary><b>Optional rules and play mode</b> <span class='small muted' id='optN'></span></summary><p class='small muted'>Ticked optional rules count as in play for search, the rule viewer, the turn tracker and Ask. Hidden Mode (45) is the switch at the top.</p><div class='optgrid' id='optG'></div></details>" +
     "<div class='card' id='rtree'></div>";
   function drawTree(){
     var bk = GAME === "VC" ? "<a class='cref' data-page='vc1-1'>Booklet 1 scans</a> <a class='cref' data-page='vc2-1'>Booklet 2 scans</a>" : "<a class='cref' data-page='wz-1'>Page scans</a>";
     $("rtree").innerHTML = "<h2>" + esc(GB[GAME][2]) + " " + bk + "</h2>" + (GAME === "WZ" ? "<p class='small muted'>The 15 Nov 2026 Living Rules: newest and most complete Würzburg book (errata folded in, plus scenario, chart, map and unit errata at the back). Material changes are printed in red in the book and marked with a red bar here.</p>" : "<p class='small muted'>Switch the game at the top to read the Würzburg Living Rules.</p>") +
       treeHtml(R.filter(function(s){ return s.n.indexOf(".") < 0 && !/pb$/.test(s.b); })) + "<p class='small muted'>Scenarios (47), player notes and designer's notes from the Play Booklet are on the Scenarios tab" + (GAME === "VC" ? "; Scenario Play (46) comes from the Play Booklet too." : ". Scenario Play (46) here is the Living Rules version, newer than the Play Booklet's.") + "</p>";
-    $("optN").textContent = optCount() + " of 3 on"; $("rWhich").textContent = "Searching: " + GB[GAME][2];
+    $("rWhich").textContent = "Searching: " + GB[GAME][2];
   }
-  $("optG").innerHTML = OPTROOTS.map(function(k){ var s = (ALL.VC || []).filter(function(x){ return x.n === k; })[0]; return "<label class='chk small'><input type='checkbox' data-opt='" + k + "'" + (OPT[k] ? " checked" : "") + "> " + k + " " + esc(s ? s.t : k) + "</label>"; }).join("");
-  $("optG").addEventListener("change", function(e){ var k = e.target.dataset.opt; if(k){ OPT[k] = e.target.checked; modeChanged(); } });
   $("rtree").addEventListener("click", function(e){ var li = e.target.closest("li[data-r]"); if(li) openRule(li.dataset.r); });
   var tm = null;
   $("rq").addEventListener("input", function(){ clearTimeout(tm); tm = setTimeout(search, 120); });

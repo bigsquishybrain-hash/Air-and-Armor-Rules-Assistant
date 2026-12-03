@@ -3,7 +3,7 @@
    data/books.js (page-scan books), data/sop.js (AA_SOP from the shared Sequences Cards). app.js is assembled from tools/src/p*.js. */
 (function(){
 "use strict";
-var VERSION = "1.1.0";
+var VERSION = "1.2.0";
 var D = document, ALL = window.AA_RULES || {VC: [], WZ: []}, CH = window.AA_CHARTS || [], SOP = window.AA_SOP || {phases: [], segments: [], ops: []}, BK = window.AA_BOOKS || {};
 function $(id){ return D.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
@@ -36,13 +36,19 @@ function tagHtml(n){ var k = optKey(n); return (k ? "<span class='tag opt'>Optio
 function optCount(){ return OPTROOTS.filter(function(k){ return OPT[k]; }).length; }
 function gameText(){ return GB[GAME][1]; }
 var MODEW = [];
-function modeChanged(){ store.set("game", GAME); store.set("hidden", HIDDEN); store.set("opt", OPT); setRules(); $("mOpt").textContent = optCount() + " of 3 optional rules on"; MODEW.forEach(function(f){ try{ f(); }catch(e){} }); }
+function modeChanged(){ store.set("game", GAME); store.set("hidden", HIDDEN); store.set("opt", OPT); setRules(); optLabel(); MODEW.forEach(function(f){ try{ f(); }catch(e){} }); }
 setRules();
 $("mGame").innerHTML = GAMES.map(function(g){ return "<option value='" + g[0] + "'" + (g[0] === GAME ? " selected" : "") + ">" + esc(g[1]) + "</option>"; }).join("");
 $("mGame").onchange = function(){ GAME = this.value; $("drawer").hidden = true; modeChanged(); };
 $("mHidden").checked = HIDDEN; $("mHidden").onchange = function(){ HIDDEN = this.checked; modeChanged(); };
-$("mOpt").onclick = function(e){ e.preventDefault(); show("rules"); setTimeout(function(){ var o = $("optBox"); if(o){ o.open = true; o.scrollIntoView({block: "start"}); } }, 30); };
-$("mOpt").textContent = optCount() + " of 3 optional rules on";
+function optLabel(){ $("mOpt").textContent = "Optional rules: " + (optCount() ? optCount() + " of 3 on" : "none"); }
+var OPTNAME = {"42": "Overrun", "43": "Close Attack", "44": "Poison Gas"};
+$("optG").innerHTML = "<div class='small muted'>Ticked rules count as in play for search, the rule viewer, the turn tracker and Ask.</div>" +
+  OPTROOTS.map(function(k){ return "<label class='chk small'><input type='checkbox' data-opt='" + k + "'" + (OPT[k] ? " checked" : "") + "> <span><b>" + k + "</b> " + OPTNAME[k] + " <a href='#' data-read='" + k + "'>read</a></span></label>"; }).join("");
+$("optG").addEventListener("change", function(e){ var k = e.target.dataset.opt; if(k){ OPT[k] = e.target.checked; modeChanged(); } });
+$("optG").addEventListener("click", function(e){ var a = e.target.closest("[data-read]"); if(a){ e.preventDefault(); $("optDD").open = false; openRule(a.dataset.read); } });
+D.addEventListener("click", function(e){ var dd = $("optDD"); if(dd.open && !e.target.closest("#optDD")) dd.open = false; });
+optLabel();
 
 /* ---------- rule refs ---------- */
 function refA(n, label){ var ok = !!BYN[n]; return "<a class='ref" + (ok ? "" : " dead") + "' data-r='" + esc(n) + "'>" + esc(label || n) + "</a>"; }
@@ -343,16 +349,13 @@ function treeHtml(tops, cls){
 TABS.rules = function(el){
   el.innerHTML = "<div class='card'><input type='search' id='rq' placeholder='Search the rules, e.g. infiltration fire, shatter, 18.3.2' autocomplete='off'>" +
     "<div class='row small' style='margin-top:6px'><label class='chk'><input type='checkbox' id='rAll'> Include rules not in play</label><span class='muted' id='rWhich'></span></div><div id='rres' style='margin-top:8px'></div></div>" +
-    "<details class='card' id='optBox'><summary><b>Optional rules and play mode</b> <span class='small muted' id='optN'></span></summary><p class='small muted'>Ticked optional rules count as in play for search, the rule viewer, the turn tracker and Ask. Hidden Mode (45) is the switch at the top.</p><div class='optgrid' id='optG'></div></details>" +
     "<div class='card' id='rtree'></div>";
   function drawTree(){
     var bk = GAME === "VC" ? "<a class='cref' data-page='vc1-1'>Booklet 1 scans</a> <a class='cref' data-page='vc2-1'>Booklet 2 scans</a>" : "<a class='cref' data-page='wz-1'>Page scans</a>";
     $("rtree").innerHTML = "<h2>" + esc(GB[GAME][2]) + " " + bk + "</h2>" + (GAME === "WZ" ? "<p class='small muted'>The 15 Nov 2026 Living Rules: newest and most complete Würzburg book (errata folded in, plus scenario, chart, map and unit errata at the back). Material changes are printed in red in the book and marked with a red bar here.</p>" : "<p class='small muted'>Switch the game at the top to read the Würzburg Living Rules.</p>") +
       treeHtml(R.filter(function(s){ return s.n.indexOf(".") < 0 && !/pb$/.test(s.b); })) + "<p class='small muted'>Scenarios (47), player notes and designer's notes from the Play Booklet are on the Scenarios tab" + (GAME === "VC" ? "; Scenario Play (46) comes from the Play Booklet too." : ". Scenario Play (46) here is the Living Rules version, newer than the Play Booklet's.") + "</p>";
-    $("optN").textContent = optCount() + " of 3 on"; $("rWhich").textContent = "Searching: " + GB[GAME][2];
+    $("rWhich").textContent = "Searching: " + GB[GAME][2];
   }
-  $("optG").innerHTML = OPTROOTS.map(function(k){ var s = (ALL.VC || []).filter(function(x){ return x.n === k; })[0]; return "<label class='chk small'><input type='checkbox' data-opt='" + k + "'" + (OPT[k] ? " checked" : "") + "> " + k + " " + esc(s ? s.t : k) + "</label>"; }).join("");
-  $("optG").addEventListener("change", function(e){ var k = e.target.dataset.opt; if(k){ OPT[k] = e.target.checked; modeChanged(); } });
   $("rtree").addEventListener("click", function(e){ var li = e.target.closest("li[data-r]"); if(li) openRule(li.dataset.r); });
   var tm = null;
   $("rq").addEventListener("input", function(){ clearTimeout(tm); tm = setTimeout(search, 120); });
