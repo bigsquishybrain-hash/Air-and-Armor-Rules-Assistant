@@ -36,10 +36,15 @@ function tagHtml(n){ var k = optKey(n); return (k ? "<span class='tag opt'>Optio
 function optCount(){ return OPTROOTS.filter(function(k){ return OPT[k]; }).length; }
 function gameText(){ return GB[GAME][1]; }
 var MODEW = [];
-function modeChanged(){ store.set("game", GAME); store.set("hidden", HIDDEN); store.set("opt", OPT); setRules(); optLabel(); MODEW.forEach(function(f){ try{ f(); }catch(e){} }); }
+function modeChanged(){ store.set("game", GAME); store.set("hidden", HIDDEN); store.set("opt", OPT); setRules(); drawScSel(); optLabel(); MODEW.forEach(function(f){ try{ f(); }catch(e){} }); }
 setRules();
 $("mGame").innerHTML = GAMES.map(function(g){ return "<option value='" + g[0] + "'" + (g[0] === GAME ? " selected" : "") + ">" + esc(g[1]) + "</option>"; }).join("");
 $("mGame").onchange = function(){ GAME = this.value; $("drawer").hidden = true; modeChanged(); };
+function drawScSel(){ var sc = R.filter(function(s){ return /^47\.\d+$/.test(s.n); }), cur = store.get("scen_" + GAME, "");
+  $("scSel").innerHTML = "<option value=''>None picked</option>" + sc.map(function(s){ return "<option value='" + s.n + "'>" + esc(s.t) + "</option>"; }).join("");
+  $("scSel").value = sc.some(function(s){ return s.n === cur; }) ? cur : ""; }
+$("scSel").onchange = function(){ store.set("scen_" + GAME, this.value); if(this.value) openRule(this.value); };
+drawScSel();
 $("mHidden").checked = HIDDEN; $("mHidden").onchange = function(){ HIDDEN = this.checked; modeChanged(); };
 function optLabel(){ $("mOpt").textContent = "Optional rules: " + (optCount() ? optCount() + " of 3 on" : "none"); }
 var OPTNAME = {"42": "Overrun", "43": "Close Attack", "44": "Poison Gas"};
